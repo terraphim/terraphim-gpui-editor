@@ -1,5 +1,32 @@
 Highly experimental 
 
+## Install
+
+Build the editor from source with a stable Rust toolchain:
+
+```sh
+cargo install --locked --path .
+```
+
+Cargo installs the binary into its installation root (`~/.cargo/bin` unless
+you have configured `CARGO_INSTALL_ROOT`, `install.root` or `CARGO_HOME`) and
+prints the location when it finishes. Make sure that directory is on your
+shell `PATH` and that `terraphim-gpui-editor --help` runs.
+
+Graphical desktop sessions do not read shell startup files, so a
+terminal-only `PATH` is not enough when Terraphim Desktop or another
+application launcher starts the helper. Make the binary visible to the whole
+session by linking it into a system directory, resolving wherever Cargo put
+it:
+
+```sh
+sudo ln -sf "$(command -v terraphim-gpui-editor)" /usr/local/bin/terraphim-gpui-editor
+```
+
+`/usr/local/bin` is part of the default session path on macOS and on Omarchy
+and most other Linux desktops. Restart the desktop application so it picks up
+the session environment.
+
 ## Gitea issues in Blocks
 
 Install gitea-robot (`gtr`) and configure its credentials. The editor uses
